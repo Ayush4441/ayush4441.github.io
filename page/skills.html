@@ -1,111 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayush Samantaray</title>
-  <meta name="description" content="Skills, tools, and fields of interest of Ayush Samantaray (@ayush4441)." />
-
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.dataset.theme = saved;
-          return;
-        }
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        document.documentElement.dataset.theme = prefersLight ? 'light' : 'dark';
-      } catch (e) {
-        document.documentElement.dataset.theme = 'dark';
-      }
-    })();
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="../style/style.css" />
-</head>
-
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="../index.html">ayush4441</a>
-
-      <div class="topbar-right">
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="about.html">about</a>
-          <a href="work.html">work</a>
-          <a href="skills.html" aria-current="page">skills</a>
-          <a href="education.html">education</a>
-          <a href="cv.html">cv</a>
-          <a href="contact.html">contact</a>
-        </nav>
-
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2" />
-            <path d="M12 20v2" />
-            <path d="m4.93 4.93 1.41 1.41" />
-            <path d="m17.66 17.66 1.41 1.41" />
-            <path d="M2 12h2" />
-            <path d="M20 12h2" />
-            <path d="m6.34 17.66-1.41 1.41" />
-            <path d="m19.07 4.93-1.41 1.41" />
-          </svg>
-        </button>
+<section aria-label="Skills">
+  <h1 class="section-heading">// skills</h1>
+  <div class="skills-grid">
+    <div class="skill-row">
+      <div class="skill-key">languages</div>
+      <div class="tag-list">
+        <span class="tag">C#</span>
+        <span class="tag">Java</span>
+        <span class="tag">C</span>
+        <span class="tag">C++</span>
       </div>
-    </header>
+    </div>
 
-    <main id="main-content">
-      <section aria-label="Skills">
-        <h1 class="section-heading">// skills</h1>
-        <div class="skills-grid">
-          <div class="skill-row">
-            <div class="skill-key">languages</div>
-            <div class="tag-list">
-              <span class="tag">C#</span>
-              <span class="tag">Java</span>
-              <span class="tag">C</span>
-              <span class="tag">C++</span>
-            </div>
-          </div>
+    <div class="skill-row">
+      <div class="skill-key">tools</div>
+      <div class="tag-list">
+        <span class="tag">Unity</span>
+        <span class="tag">Godot</span>
+        <span class="tag">Raylib</span>
+      </div>
+    </div>
 
-          <div class="skill-row">
-            <div class="skill-key">tools</div>
-            <div class="tag-list">
-              <span class="tag">Unity</span>
-              <span class="tag">Godot</span>
-              <span class="tag">Raylib</span>
-            </div>
-          </div>
-
-          <div class="skill-row">
-            <div class="skill-key">field of interest</div>
-            <div class="tag-list">
-              <span class="tag">System Design</span>
-              <span class="tag">Game Development</span>
-              <span class="tag">IoT</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>&copy; 2026 Ayush Samantaray (@ayush4441)</span>
-      <a href="../index.html">&larr; home</a>
-    </footer>
+    <div class="skill-row">
+      <div class="skill-key">field of interest</div>
+      <div class="tag-list">
+        <span class="tag">System Design</span>
+        <span class="tag">Game Development</span>
+        <span class="tag">IoT</span>
+      </div>
+    </div>
   </div>
-
-  <script src="../script/main.js"></script>
-</body>
-
-</html>
+</section>

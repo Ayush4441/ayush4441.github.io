@@ -9,17 +9,29 @@
 
   <script>
     (function () {
+      var theme = null;
       try {
         var saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.dataset.theme = saved;
-          return;
-        }
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        document.documentElement.dataset.theme = prefersLight ? 'light' : 'dark';
-      } catch (e) {
-        document.documentElement.dataset.theme = 'dark';
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (_) {}
+      if (!theme) {
+        try {
+          var match = document.cookie.match(/(?:^|;\s*)theme=(light|dark)(?:;|$)/);
+          if (match) theme = match[1];
+        } catch (_) {}
       }
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          ? 'dark'
+          : (window.matchMedia ? 'light' : 'dark');
+        try {
+          localStorage.setItem('theme', theme);
+        } catch (_) {}
+        try {
+          document.cookie = 'theme=' + theme + '; path=/; max-age=31536000; SameSite=Lax';
+        } catch (_) {}
+      }
+      document.documentElement.dataset.theme = theme;
     })();
   </script>
 
@@ -35,16 +47,16 @@
 
   <div class="page">
     <header class="topbar">
-      <a class="brand" href="index.html" aria-current="page">ayush4441</a>
+      <a class="brand" href="#home" data-route="home">ayush4441</a>
 
       <div class="topbar-right">
         <nav class="nav" aria-label="Primary navigation">
-          <a href="page/about.html">about</a>
-          <a href="page/work.html">work</a>
-          <a href="page/skills.html">skills</a>
-          <a href="page/education.html">education</a>
-          <a href="page/cv.html">cv</a>
-          <a href="page/contact.html">contact</a>
+          <a href="#about" data-route="about">about</a>
+          <a href="#work" data-route="work">work</a>
+          <a href="#skills" data-route="skills">skills</a>
+          <a href="#education" data-route="education">education</a>
+          <a href="#cv" data-route="cv">cv</a>
+          <a href="#contact" data-route="contact">contact</a>
         </nav>
 
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
@@ -64,33 +76,15 @@
       </div>
     </header>
 
-    <main id="main-content">
-      <section class="intro" aria-label="Introduction">
-        <div class="intro-header">
-          <img src="assets/images/profile.png" alt="Ayush Samantaray" class="avatar" width="64" height="64" />
-          <div>
-            <h1 class="intro-title">Ayush Samantaray</h1>
-            <p class="intro-meta">@ayush4441 &middot; Game &amp; Software Developer</p>
-          </div>
-        </div>
-
-        <p class="intro-bio">
-          Focused on game development, IoT, and distributed computing on edge systems.
-        </p>
-
-        <div class="inline-links">
-          <a class="inline-link" href="https://github.com/ayush4441" target="_blank"
-            rel="noopener noreferrer">github.com/ayush4441</a>
-          <a class="inline-link" href="https://ayush4441.itch.io/" target="_blank"
-            rel="noopener noreferrer">ayush4441.itch.io</a>
-          <a class="inline-link" href="mailto:samantaray.ayush@gmail.com">samantaray.ayush@gmail.com</a>
-        </div>
-      </section>
+    <main id="main-content" aria-live="polite">
+      <noscript>
+        <p class="prose">Enable JavaScript to view the site sections.</p>
+      </noscript>
     </main>
 
     <footer class="footer">
       <span>&copy; 2026 Ayush Samantaray (@ayush4441)</span>
-      <a href="page/contact.html">contact &rarr;</a>
+      <a id="footer-nav" href="#contact" data-route="contact">contact &rarr;</a>
     </footer>
   </div>
 
