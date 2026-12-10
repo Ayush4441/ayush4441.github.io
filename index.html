@@ -4,96 +4,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayush | Game & Software Developer</title>
-  <link rel="stylesheet" href="css/home.css" />
+  <title>Ayush Samantaray</title>
+  <meta name="description" content="Ayush Samantaray (@ayush4441) — Game &amp; Software Developer." />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          return;
+        }
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.dataset.theme = prefersLight ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style/style.css" />
 </head>
 
 <body>
-  <script src="js/home.js"></script>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Navbar -->
-  <div id="nav-placeholder"></div>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-current="page">ayush4441</a>
 
-  <main>
-    <!-- Banner -->
-    <section class="banner">
-      <div class="banner-background"></div>
-      <div class="banner-content">
-        <img src="assets/images/profile.png" alt="Profile picture of Ayush" class="profile-pic" />
-        <div class="intro-text">
-          <h1>Ayush Samantaray</h1>
-          <h3>@ayush4441</h3>
-          <h2>Game & Software Developer</h2>
-          <p>
-            I build interactive systems, games, and software with passion and
-            curiosity.
-          </p>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="page/about.html">about</a>
+          <a href="page/work.html">work</a>
+          <a href="page/skills.html">skills</a>
+          <a href="page/education.html">education</a>
+          <a href="page/cv.html">cv</a>
+          <a href="page/contact.html">contact</a>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="intro" aria-label="Introduction">
+        <div class="intro-header">
+          <img src="assets/images/profile.png" alt="Ayush Samantaray" class="avatar" width="64" height="64" />
+          <div>
+            <h1 class="intro-title">Ayush Samantaray</h1>
+            <p class="intro-meta">@ayush4441 &middot; Game &amp; Software Developer</p>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Latest Work -->
-    <div id="latest-placeholder"></div>
+        <p class="intro-bio">
+          Focused on game development, IoT, and distributed computing on edge systems.
+        </p>
 
-    <!-- Skills -->
-    <section class="skills-tools">
-      <h2>Skills & Tools</h2>
-      <div class="tools-tags">
-        <span class="tag">Java</span>
-        <span class="tag">C#</span>
-        <span class="tag">Godot</span>
-        <span class="tag">VSCode</span>
-        <span class="tag">Eclipse</span>
-        <span class="tag">JavaFX</span>
-        <span class="tag">Mono</span>
-        <span class="tag">Git</span>
-        <span class="tag placeholder">More to come...</span>
-      </div>
-    </section>
-
-    <!-- Timeline -->
-    <section class="timeline-section">
-      <h2>Education & Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <h3>Currently</h3>
-          <p>Working on Engine41 - Fantasy Console Project</p>
+        <div class="inline-links">
+          <a class="inline-link" href="https://github.com/ayush4441" target="_blank"
+            rel="noopener noreferrer">github.com/ayush4441</a>
+          <a class="inline-link" href="https://ayush4441.itch.io/" target="_blank"
+            rel="noopener noreferrer">ayush4441.itch.io</a>
+          <a class="inline-link" href="mailto:samantaray.ayush@gmail.com">samantaray.ayush@gmail.com</a>
         </div>
-        <div class="timeline-item">
-          <h3>2024 - Now - 2027</h3>
-          <p>B.Tech CSE - Silicon University</p>
-        </div>
-        <div class="timeline-item placeholder">
-          <h3>More...</h3>
-          <p>This section is still evolving.</p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- Bottom navigation -->
-    <nav class="bottom-hover-nav">
-      <div class="nav-item">
-        <a href="index.html">Home</a>
-        <div class="nav-detail">Latest updates & featured work</div>
-      </div>
-      <div class="nav-item">
-        <a href="html/pages/projects.html">Projects</a>
-        <div class="nav-detail">All my games, tools & experiments</div>
-      </div>
-      <div class="nav-item">
-        <a href="html/pages/about.html">About</a>
-        <div class="nav-detail">Tech stack, journey & background</div>
-      </div>
-      <div class="nav-item">
-        <a href="html/pages/contact.html">Contact</a>
-        <div class="nav-detail">Reach out or connect online</div>
-      </div>
-    </nav>
+    <footer class="footer">
+      <span>&copy; 2026 Ayush Samantaray (@ayush4441)</span>
+      <a href="page/contact.html">contact &rarr;</a>
+    </footer>
+  </div>
 
-    <div id="copyright-placeholder"></div>
-  </main>
-
-  <script src="js/components/essential.js"></script>
+  <script src="script/main.js"></script>
 </body>
 
 </html>
